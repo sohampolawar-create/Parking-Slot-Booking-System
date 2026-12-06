@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Slot Booking</title>
+    <link rel="stylesheet" href="b.css">
+    <script>
+        const pageUrl = new URL(window.location.href);
+        if (pageUrl.searchParams.has("password")) {
+            pageUrl.search = "";
+            window.history.replaceState(null, "", pageUrl.href);
+        }
+    </script>
+    <script src="c.js"></script>
+</head>
+<body>
+<script>
+    if (sessionStorage.getItem("loggedIn") !== "true") {
+        window.location.replace("login.html");
+    }
+</script>
+<div style="text-align: right;">
+    <a href="login.html" onclick="sessionStorage.removeItem('loggedIn')">Logout</a>
+</div>
+<h1>Parking Slot Booking System</h1>
+<h2>Available Slots</h2>
+<p class="note">White = Free | Grey = Selected | Black = Booked</p>
+<form id="bookingForm" onsubmit="return validateForm()">
+
+    <input type="radio" name="slot" id="s1" value="S1">
+    <label for="s1" class="slot">S1</label>
+    <input type="radio" name="slot" id="s2" value="S2">
+    <label for="s2" class="slot">S2</label>
+    <input type="radio" name="slot" id="s3" value="S3" disabled>
+    <label for="s3" class="slot">S3</label>
+    <input type="radio" name="slot" id="s4" value="S4">
+    <label for="s4" class="slot">S4</label><br><br>
+    <input type="radio" name="slot" id="s5" value="S5">
+    <label for="s5" class="slot">S5</label>
+    <input type="radio" name="slot" id="s6" value="S6">
+    <label for="s6" class="slot">S6</label>
+    <input type="radio" name="slot" id="s7" value="S7" disabled>
+    <label for="s7" class="slot">S7</label>
+    <input type="radio" name="slot" id="s8" value="S8">
+    <label for="s8" class="slot">S8</label><br><br>
+    <input type="radio" name="slot" id="s9" value="S9">
+    <label for="s9" class="slot">S9</label>
+    <input type="radio" name="slot" id="s10" value="S10">
+    <label for="s10" class="slot">S10</label>
+    <input type="radio" name="slot" id="s11" value="S11" disabled>
+    <label for="s11" class="slot">S11</label>
+    <input type="radio" name="slot" id="s12" value="S12">
+    <label for="s12" class="slot">S12</label><br><br>
+    <h2>Booking Form</h2>
+    <p>
+    Name:
+    <input type="text" id="name"><br><br>
+    Car Number:
+    <input type="text" id="car"><br><br>
+    Hours:
+    <select id="hours">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        </select>
+    </p>
+    <p class="note">Rate is Rs. 20 per hour</p>
+    <input type="submit" class="btn" value="Book Slot">
+</form>
+<h2>Booking Details</h2>
+<table id="listTable">
+	<tr>
+    <th>Sr No</th>
+    <th>Slot</th>
+    <th>Name</th>
+    <th>Car Number</th>
+    <th>Hours</th>
+    <th>Amount</th>
+    <th>Action</th>
+    </tr>
+</table>
+<script>
+function validateForm()
+{
+    let name = document.getElementById("name").value;
+    let car = document.getElementById("car").value;
+    let hours = document.getElementById("hours").value;
+    let chosen = document.querySelector('input[name="slot"]:checked');
+
+    if (chosen == null) {
+        alert("Please select a slot.");
+        return false;
+    }
+
+    if (name === "") {
+        alert("Please enter name.");
+        return false;
+    }
+
+    if (car === "") {
+        alert("Please enter car number.");
+        return false;
+    }
+
+    if (hours === "") {
+        alert("Please select hours.");
+        return false;
+    }
+
+    bookSlot();
+
+    return false;
+} 
+</script>
+</body>
+</html>

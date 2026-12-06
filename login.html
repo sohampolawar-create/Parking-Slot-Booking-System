@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Parking Slot Booking</title>
+    <link rel="stylesheet" href="login.css">
+    <script>
+        const pageUrl = new URL(window.location.href);
+        if (pageUrl.searchParams.has("password")) {
+            pageUrl.search = "";
+            window.history.replaceState(null, "", pageUrl.href);
+        }
+        if (window.location.port === "5500") {
+            pageUrl.port = "8000";
+            window.location.replace(pageUrl.href);
+        }
+    </script>
+</head>
+<body>
+    <h1>Parking Slot Booking System</h1>
+
+    <div class="login-box">
+        <h2>Login</h2>
+        <form onsubmit="event.preventDefault(); sessionStorage.setItem('loggedIn', 'true'); window.location.assign('a.html');">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" autocomplete="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" required>
+
+            <input type="submit" class="btn" value="Login">
+        </form>
+        <p class="note">Don't have an account? <a href="#">Register</a></p>
+    </div>
+</body>
+</html>

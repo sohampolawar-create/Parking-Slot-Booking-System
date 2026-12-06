@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form validation</title>
+</head>
+<body>
+<form onsubmit="return validateform()">
+    <label for="name">Name: </label>
+    <input type="text" id="name" name="name"><br><br>
+    <label for="email">Email: </label>
+    <input type="text" id="email" name="email"><br><br>
+    <label for="password">Password: </label>
+    <input type="password" id="password" name="password"><br><br>
+</form>
+<button onclick="validateform()">Submit</button>
+<script>
+function validateform()
+{
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+if(name ==="")
+{
+    alert("Name can't be blank");
+    return false;
+}
+else if(email ==="")
+{
+    alert("Email can't be blank");
+    return false;
+}
+else if(password ==="")
+{
+    alert("Password can't be blank");
+    return false;
+}
+}
+</script>
+</body>
+</html>

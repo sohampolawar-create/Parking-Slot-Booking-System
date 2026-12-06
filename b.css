@@ -1,0 +1,63 @@
+body {
+    background-color: white;
+    color: black;
+    font-family: Arial;
+    text-align: center;
+}
+
+h1 {
+    border-bottom: 2px solid black;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+.slot {
+    display: inline-block;
+    width: 80px;
+    height: 50px;
+    line-height: 50px;
+    border: 1px solid black;
+    background-color: white;
+    margin: 5px;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+input[type="radio"]:checked + label {
+    background-color: grey;
+}
+
+input[type="radio"]:disabled + label {
+    background-color: black;
+    color: white;
+}
+
+input, select {
+    padding: 5px;
+    margin: 5px;
+}
+
+table {
+    margin: auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+}
+
+.btn {
+    background-color: white;
+    border: 1px solid black;
+    padding: 8px 20px;
+    cursor: pointer;
+}
+
+.note {
+    font-size: 14px;
+}

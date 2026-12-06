@@ -1,0 +1,62 @@
+body {
+    background-color: white;
+    color: black;
+    font-family: Arial;
+    text-align: center;
+}
+
+h1 {
+    border-bottom: 2px solid black;
+}
+
+.login-box {
+    width: 300px;
+    margin: 40px auto;
+    padding: 20px;
+    border: 1px solid black;
+    text-align: left;
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.login-box label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid black;
+    box-sizing: border-box;
+}
+
+.btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+    background-color: black;
+    color: white;
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: white;
+    color: black;
+}
+
+.note {
+    font-size: 14px;
+    text-align: center;
+}
+
+a {
+    color: black;
+}

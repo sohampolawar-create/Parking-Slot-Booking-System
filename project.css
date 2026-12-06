@@ -1,0 +1,213 @@
+const MAX_AMOUNT = 1999;
+
+
+function generateQRs() {
+
+    const upiId =
+        document.getElementById("upiId").value.trim();
+
+    const vendorName =
+        document.getElementById("vendorName").value.trim();
+
+    const totalAmount =
+        Number(document.getElementById("amount").value);
+
+
+    const qrContainer =
+        document.getElementById("qrContainer");
+
+    const summary =
+        document.getElementById("summary");
+
+    const error =
+        document.getElementById("error");
+
+
+    // Clear old results
+
+    qrContainer.innerHTML = "";
+
+    summary.innerHTML = "";
+
+    error.innerHTML = "";
+
+
+    // Validation
+
+    if (upiId === "") {
+
+        error.innerText =
+            "Please enter a UPI ID.";
+
+        return;
+    }
+
+
+    if (vendorName === "") {
+
+        error.innerText =
+            "Please enter the vendor name.";
+
+        return;
+    }
+
+
+    if (!totalAmount || totalAmount <= 0) {
+
+        error.innerText =
+            "Please enter a valid amount.";
+
+        return;
+    }
+
+
+    // Split payment
+
+    let payments = [];
+
+    let remainingAmount =
+        totalAmount;
+
+
+    while (remainingAmount > 0) {
+
+        let payment =
+            Math.min(
+                remainingAmount,
+                MAX_AMOUNT
+            );
+
+        payments.push(payment);
+
+        remainingAmount -= payment;
+    }
+
+
+    // Summary
+
+    summary.innerHTML = `
+
+        <div class="summary">
+
+            <div class="summary-card">
+
+                <small>Vendor</small>
+
+                <strong>
+                    ${vendorName}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <small>Total Amount</small>
+
+                <strong>
+                    ₹${totalAmount.toFixed(2)}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <small>Total QRs</small>
+
+                <strong>
+                    ${payments.length}
+                </strong>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    // Create QR codes
+
+    payments.forEach(
+        (paymentAmount, index) => {
+
+
+            const card =
+                document.createElement("div");
+
+            card.className =
+                "qr-card";
+
+
+            const qrID =
+                `qr-${index}`;
+
+
+            card.innerHTML = `
+
+                <h3>
+                    Payment ${index + 1}
+                </h3>
+
+                <p class="vendor">
+                    ${vendorName}
+                </p>
+
+                <div class="qr-amount">
+
+                    ₹${paymentAmount.toFixed(2)}
+
+                </div>
+
+                <div
+                    class="qr"
+                    id="${qrID}">
+                </div>
+
+                <p class="qr-status">
+
+                    Scan to pay
+                    ₹${paymentAmount.toFixed(2)}
+
+                </p>
+
+            `;
+
+
+            qrContainer.appendChild(card);
+
+
+            /*
+                UPI Payment QR
+
+                The UPI ID and vendor name
+                entered by the user are
+                included in the QR data.
+            */
+
+            const upiData =
+                `upi://pay` +
+                `?pa=${encodeURIComponent(upiId)}` +
+                `&pn=${encodeURIComponent(vendorName)}` +
+                `&am=${paymentAmount.toFixed(2)}` +
+                `&cu=INR`;
+
+
+            new QRCode(
+                document.getElementById(qrID),
+                {
+                    text: upiData,
+
+                    width: 180,
+
+                    height: 180,
+
+                    correctLevel:
+                        QRCode.CorrectLevel.H
+                }
+            );
+
+        }
+    );
+
+}

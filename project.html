@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PDF to Images</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <h1>PDF to Images Converter</h1>
+  <p>Choose a PDF file and it will show each page as an image.</p>
+  <input type="file" id="pdfFile" accept="application/pdf">
+  <button onclick="convertPDF()">Convert</button>
+  <h2>Result:</h2>
+  <div id="output"></div>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    function convertPDF() {
+      var fileInput = document.getElementById("pdfFile");
+      var file = fileInput.files[0];
+      if (!file) {
+        alert("Please choose a PDF file first.");
+        return;
+      }
+      document.getElementById("output").innerHTML = "";
+      var reader = new FileReader();
+      reader.onload = function() {
+        var pdfData = new Uint8Array(reader.result);
+        pdfjsLib.getDocument(pdfData).promise.then(function(pdf) {
+          for (var i = 1; i <= pdf.numPages; i++) {
+            showPage(pdf, i);
+          }
+        });
+      };
+      reader.readAsArrayBuffer(file);
+    }
+    function showPage(pdf, pageNumber) {
+      pdf.getPage(pageNumber).then(function(page) {
+        var viewport = page.getViewport({ scale: 1 });
+        var canvas = document.createElement("canvas");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        var context = canvas.getContext("2d");
+        page.render({ canvasContext: context, viewport: viewport }).promise.then(function() {
+          var img = document.createElement("img");
+          img.src = canvas.toDataURL("image/png");
+          img.width = 200;
+          var label = document.createElement("p");
+          label.innerHTML = "Page " + pageNumber;
+          document.getElementById("output").appendChild(label);
+          document.getElementById("output").appendChild(img);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

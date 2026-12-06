@@ -1,0 +1,46 @@
+.navclass{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: nowrap;
+    background-color: blueviolet;
+    border: 4px solid;
+    border: #0f0f0f;
+}
+
+nav a{
+    text-decoration: none;
+}
+
+h3{
+    color: aliceblue;
+}
+
+#headerid{
+    display: flex;
+    flex-direction: row;
+    background-color: darkgray;
+}
+
+img{
+    margin-left: 30px;
+}
+
+div{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 1000px;
+    height: 400px;
+    image-orientation: from-image;
+    background-color: red;
+    align-items: center;
+}
+
+footer{
+    background-color: blueviolet;
+    border: 4px solid;
+    text-align: center;
+    border-color: #0f0f0f;
+}
